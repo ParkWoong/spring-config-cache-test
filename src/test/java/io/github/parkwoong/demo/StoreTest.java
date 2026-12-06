@@ -5,15 +5,19 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 import io.github.parkwoong.demo.config.Store;
 
+import lombok.RequiredArgsConstructor;
+
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.TestConstructor;
 
 @SpringBootTest
+@TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
+@RequiredArgsConstructor
 class StoreTest {
-    @Autowired private Store store;
-    @Autowired private JdbcTemplate jdbc;
+    private final Store store;
+    private final JdbcTemplate jdbc;
 
     @Test
     void loadsReadsAndRefreshesCache() {
